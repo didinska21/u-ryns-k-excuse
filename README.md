@@ -17,3 +17,19 @@ Creates `/output` if needed, writes the excuse to `/output/entry.txt` as UTF-8 w
 ## Why-this-line
 
 Three heartfelt paragraphs somehow require a seance, and even the spirits can only manage "k." The Ouija board and moving planchette make the excuse visible; the dead grandmother's "new phone who dis" puts a familiar brush-off in the least plausible hands and saves the sharpest joke for the end.
+
+## Verification
+
+Verified by running `node main.ts` on Node.js 22.23.5. The generated file contains exactly **180 characters** and **180 UTF-8 bytes**, on one line with **no trailing newline**. The output matches the title exactly, and stdout contains the same line followed by the newline added by `console.log`.
+
+To inspect the generated file locally:
+
+```sh
+node -e 'const fs = require("node:fs"); const b = fs.readFileSync("/output/entry.txt"); const s = b.toString("utf8"); console.log(JSON.stringify({ bytes: b.length, characters: Array.from(s).length, oneLine: !/[\r\n]/.test(s), trailingNewline: /[\r\n]$/.test(s) }));'
+```
+
+Expected output:
+
+```json
+{"bytes":180,"characters":180,"oneLine":true,"trailingNewline":false}
+```
