@@ -13,3 +13,7 @@ node main.ts
 ```
 
 Creates `/output` if needed, writes the excuse to `/output/entry.txt` as UTF-8 with no trailing newline, and prints the same excuse to stdout with `console.log`.
+
+## Why-this-line
+
+Three heartfelt paragraphs somehow require a seance, and even the spirits can only manage "k." The Ouija board and moving planchette make the excuse visible; the dead grandmother's "new phone who dis" puts a familiar brush-off in the least plausible hands and saves the sharpest joke for the end.
